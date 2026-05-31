@@ -37,6 +37,8 @@
     --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
     --sidebar-border: oklch(0.92 0.004 286.32);
     --sidebar-ring: oklch(0.705 0.015 286.067);
+    --code: oklch(0.985 0 0);
+    --code-foreground: oklch(0.141 0.005 285.823);
 }
 
 .dark {
@@ -71,6 +73,8 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.552 0.016 285.938);
+    --code: oklch(0.21 0.006 285.885);
+    --code-foreground: oklch(0.985 0 0);
 }
 
 @theme inline {
@@ -114,6 +118,8 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --color-code: var(--code);
+    --color-code-foreground: var(--code-foreground);
 }
 
 @layer base {
@@ -126,4 +132,128 @@
   html {
     @apply font-sans;
     }
+}
+
+/* --- Chánh Đại Styled Pastel Code Tokens --- */
+
+/* Base Text - Boosted light mode for solid structure */
+.language-javascript,
+.language-jsx,
+.language-tsx {
+  @apply text-zinc-900 dark:text-zinc-100;
+}
+
+/* 1. Keywords: import, export, default, function, return, let, const, for, if */
+.token.keyword {
+  @apply font-medium text-red-500 dark:text-rose-400;
+}
+
+/* 2. Strings: "use client", URL imports, values */
+.token.string {
+  @apply text-blue-600 dark:text-blue-300 font-normal;
+}
+
+/* 3. Class Names, Component Types, and Functions */
+.token.class-name,
+.token.function {
+  @apply text-purple-600 dark:text-purple-400;
+}
+
+/* 4. JSX/HTML tags: div, section, etc. */
+.token.tag,
+.token.selector {
+  @apply text-green-600 dark:text-emerald-400;
+}
+
+/* 5. JSX/HTML Attributes & Properties: className, pnpm, yarn, etc. */
+.token.attr-name,
+.token.property {
+  @apply text-purple-500 dark:text-violet-400;
+}
+
+/* 6. Punctuation & Operators: =, {, }, <, >, ;, ,  
+   FIXED: Shifted from faint zinc-600 to crisp zinc-800 in light mode so lines read easily
+*/
+.token.punctuation,
+.token.operator {
+  @apply text-zinc-800 dark:text-zinc-400;
+}
+
+/* 7. Comments 
+   FIXED: Adjusted from zinc-400 to zinc-500 to ensure clear text contrast while preserving the gray feel
+*/
+.token.comment {
+  @apply text-zinc-500 dark:text-zinc-600 italic;
+}
+
+/* app/globals.css */
+
+/* --- Custom Premium Markdown Typography Layer --- */
+@utility prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.0rem;
+  line-height: 1.625;
+  @apply text-zinc-700 dark:text-zinc-300;
+
+  /* Line-break continuity for clean formatting */
+  p {
+    @apply mb-1;
+    white-space: pre-line;
+  }
+
+  /* Header Spacing & Weight Modifiers */
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mt-0 mb-0;
+  }
+  h1 { @apply text-2xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-base font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400; }
+
+  /* Inline Code Tokens (e.g., `nums`, `target`, `10^4`) */
+  code:not(pre code) {
+    @apply px-1.5 py-0.5 mx-0.5 rounded font-mono text-[13px] font-medium
+           bg-zinc-100 text-zinc-900 
+           dark:bg-zinc-800/60 dark:text-zinc-200
+           border border-zinc-200/60 dark:border-zinc-700/40;
+  }
+
+  /* Custom Clean Blockquotes for LeetCode Examples */
+  blockquote {
+    @apply border-l-2 border-zinc-300 dark:border-zinc-700 
+           pl-4 py-0 my-2 bg-zinc-50/50 dark:bg-zinc-900/20 
+           rounded-r-md text-zinc-600 dark:text-zinc-400 font-normal
+           flex flex-col gap-1;
+    
+    /* Ensure markdown text flows cleanly inside blockquotes */
+    p {
+      @apply m-0 text-[13px] md:text-sm leading-relaxed;
+    }
+
+    /* Target title bold markers inside blockquotes (e.g., Input:, Output:) */
+    strong {
+      @apply text-zinc-900 dark:text-zinc-100 font-semibold inline-block min-w-[90px];
+    }
+  }
+
+  /* Structural List Spacing (e.g., Constraints list) */
+  ul, ol {
+    @apply list-inside my-1 pl-1 space-y-1;
+  }
+  ul {
+    @apply list-disc;
+  }
+  ol {
+    @apply list-decimal;
+  }
+
+  /* Bold emphasis matching definitions */
+  strong {
+    @apply font-semibold text-zinc-900 dark:text-zinc-100;
+  }
+
+  /* Italic helper classes (e.g., *indices of the two numbers*) */
+  em {
+    @apply text-zinc-800 dark:text-zinc-200 italic font-medium;
+  }
 }

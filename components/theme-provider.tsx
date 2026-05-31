@@ -7,8 +7,15 @@ function ThemeProvider({
   children,
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   return (
     <NextThemesProvider
+    
       attribute="class"
       defaultTheme="system"
       enableSystem
@@ -16,12 +23,17 @@ function ThemeProvider({
       {...props}
     >
       <ThemeHotkey />
-      {children}
+      {/* FIXED: Delaying children evaluation until mounting is complete 
+        ensures no child elements cause hydration jumps due to theme queries.
+      */}
+      <div style={{ visibility: mounted ? "visible" : "hidden" }} className="contents">
+        {children}
+      </div>
     </NextThemesProvider>
   )
 }
 
-function isTypingTarget(target: EventTarget | null) {
+function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) {
     return false
   }
@@ -35,7 +47,7 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 function ThemeHotkey() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { setTheme } = useTheme()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -55,7 +67,8 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      // FIXED: Using a functional state updater avoids recreating the window listener on every toggle
+      setTheme((prev) => (prev === "dark" ? "light" : "dark"))
     }
 
     window.addEventListener("keydown", onKeyDown)
@@ -63,7 +76,7 @@ function ThemeHotkey() {
     return () => {
       window.removeEventListener("keydown", onKeyDown)
     }
-  }, [resolvedTheme, setTheme])
+  }, [setTheme])
 
   return null
 }
